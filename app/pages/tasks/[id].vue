@@ -10,6 +10,7 @@ const id = Number(route.params.id)
 const { data: task, error: taskError, refresh: refreshTask } = await useAsyncData(`task-${id}`, () => backupApi.getTask(id))
 // Affiche la page d'erreur 404 plutôt qu'une page vide
 if (taskError.value) throw createError({ statusCode: 404, statusMessage: 'Tâche introuvable', fatal: true })
+useSeoMeta({ title: () => task.value?.name })
 const { data: executions, refresh: refreshExecutions } = await useAsyncData(
   `task-${id}-executions`, () => backupApi.listExecutions(id), { default: () => [] }
 )
@@ -69,7 +70,7 @@ async function remove() {
 
 <template>
   <div v-if="task">
-    <PageHeader :title="task.name" back-to="/" back-label="Toutes les tâches">
+    <PageHeader icon="i-lucide-folder-archive" :title="task.name" back-to="/" back-label="Toutes les tâches">
       <template #badge>
         <UBadge v-if="!task.enabled" color="neutral" variant="outline" class="gap-1"><UIcon name="i-lucide-pause" class="size-3" aria-hidden="true" />Désactivée</UBadge>
       </template>
@@ -85,7 +86,7 @@ async function remove() {
         <dl class="grid gap-x-6 gap-y-4 sm:grid-cols-2">
           <div class="min-w-0"><dt class="text-xs font-medium uppercase tracking-wide text-muted">Source</dt><dd class="mt-1 break-all font-mono text-sm">{{ task.sourcePath }}</dd></div>
           <div class="min-w-0"><dt class="text-xs font-medium uppercase tracking-wide text-muted">Destination</dt><dd class="mt-1 break-all font-mono text-sm">{{ task.destinationPath }}</dd></div>
-          <div><dt class="text-xs font-medium uppercase tracking-wide text-muted">Planification</dt><dd class="mt-1 font-mono text-sm">{{ task.cron }}</dd></div>
+          <div><dt class="text-xs font-medium uppercase tracking-wide text-muted">Planification</dt><dd class="mt-1 text-sm"><CronExpression :expression="task.cron" /></dd></div>
           <div>
             <dt class="text-xs font-medium uppercase tracking-wide text-muted">Prochaine exécution</dt>
             <dd class="mt-1 text-sm tabular-nums">{{ task.enabled ? formatDate(task.nextRunAt) : 'Désactivée' }}</dd>

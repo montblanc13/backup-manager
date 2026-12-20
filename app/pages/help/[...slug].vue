@@ -9,10 +9,8 @@ useSeoMeta({ title: guide.value.title, description: guide.value.description })
 
 <template>
   <div v-if="guide">
-    <UButton to="/help" icon="i-lucide-arrow-left" variant="link" color="neutral" size="sm" label="Tous les guides" class="-ml-2.5 mb-4" />
+    <PageHeader :icon="guide.icon" :title="guide.title" :description="guide.description" back-to="/help" back-label="Tous les guides" />
     <article class="guide-prose max-w-3xl">
-      <h1>{{ guide.title }}</h1>
-      <p v-if="guide.description" class="guide-lead">{{ guide.description }}</p>
       <ContentRenderer :value="guide" />
     </article>
   </div>

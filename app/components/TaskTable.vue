@@ -34,7 +34,7 @@ const columns: TableColumn<BackupTaskSummary>[] = [
       <NuxtLink :to="`/tasks/${row.original.id}`" class="font-medium text-highlighted hover:underline focus-visible:outline-2 focus-visible:outline-primary" @click.stop>
         {{ row.original.name }}
       </NuxtLink>
-      <div class="mt-0.5 font-mono text-xs text-muted">{{ row.original.cron }}</div>
+      <CronExpression :expression="row.original.cron" class="mt-1.5 text-xs" />
       <!-- Sur mobile, la colonne « Prochaine exécution » est masquée : on la reprend ici -->
       <div class="mt-1 text-xs text-muted sm:hidden">
         {{ row.original.enabled ? `Prochaine : ${formatDate(row.original.nextRunAt)}` : 'Désactivée' }}

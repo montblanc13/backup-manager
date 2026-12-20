@@ -2,6 +2,18 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions `vA.B.C` (A majeur, B mineur, C patch), source de vérité : `package.json`.
 
+## v1.9.0 - 2026-12-20
+
+### Added
+
+- Logo et favicon de l'application (`favicon.svg`, `favicon.ico`, `apple-touch-icon.png`), et titre d'onglet propre à chaque page.
+- Planification traduite en clair (« Tous les jours à 02:00 ») à côté de l'expression cron, dans la liste et sur la fiche d'une tâche. Les expressions moins courantes restent affichées telles quelles.
+
+### Changed
+
+- En-tête de page redessiné (bandeau aux couleurs du thème, avec icône), commun à toutes les pages, guides compris.
+- Fond légèrement teinté et entrée active de la navigation à la couleur du thème.
+
 ## v1.8.0 - 2026-11-15
 
 ### Changed

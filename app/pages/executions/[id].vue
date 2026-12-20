@@ -6,6 +6,7 @@ const id = Number(useRoute().params.id)
 const { data: execution, error } = await useAsyncData(`execution-${id}`, () => backupApi.getExecution(id))
 // Affiche la page d'erreur 404 plutôt qu'une page vide
 if (error.value) throw createError({ statusCode: 404, statusMessage: 'Exécution introuvable', fatal: true })
+useSeoMeta({ title: `Exécution #${id}` })
 
 // --- Fichiers embarqués dans l'archive (pagination et recherche côté serveur) ---
 const pageSize = 50
@@ -39,7 +40,7 @@ const stats = computed(() => execution.value
 
 <template>
   <div v-if="execution">
-    <PageHeader :title="`Exécution #${execution.id}`" :back-to="`/tasks/${execution.taskId}`" back-label="Retour à la tâche">
+    <PageHeader icon="i-lucide-history" :title="`Exécution #${execution.id}`" :back-to="`/tasks/${execution.taskId}`" back-label="Retour à la tâche">
       <template #badge><ExecutionStatusBadge :status="execution.status" /></template>
     </PageHeader>
 

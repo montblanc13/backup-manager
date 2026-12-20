@@ -14,7 +14,7 @@ const mainLinks = computed(() => [
 
 const itemBase = 'flex items-center gap-2.5 rounded-md px-2.5 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-primary'
 const itemState = (active: boolean) => active
-  ? 'bg-elevated font-medium text-highlighted'
+  ? 'bg-primary/10 font-medium text-highlighted [&_.iconify]:text-primary'
   : 'text-muted hover:bg-elevated/60 hover:text-highlighted'
 </script>
 
@@ -26,9 +26,7 @@ const itemState = (active: boolean) => active
       :class="{ 'justify-center px-0': collapsed }"
       title="Backup Manager"
     >
-      <span class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-inverted shadow-sm" aria-hidden="true">
-        <UIcon name="i-lucide-hard-drive" class="size-4.5" />
-      </span>
+      <AppLogo class="size-8 shrink-0" />
       <span v-if="!collapsed" class="truncate">Backup Manager</span>
       <span v-else class="sr-only">Backup Manager</span>
     </NuxtLink>

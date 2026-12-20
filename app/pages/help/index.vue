@@ -6,7 +6,7 @@ useSeoMeta({ title: 'Aide : guides pratiques' })
 
 <template>
   <div>
-    <PageHeader title="Guides pratiques" description="Pas à pas pour configurer et suivre vos sauvegardes." back-to="/" />
+    <PageHeader icon="i-lucide-life-buoy" title="Guides pratiques" description="Pas à pas pour configurer et suivre vos sauvegardes." back-to="/" />
     <ul class="grid gap-3 sm:grid-cols-2">
       <li v-for="guide in guides" :key="guide.path">
         <NuxtLink

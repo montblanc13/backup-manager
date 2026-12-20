@@ -4,6 +4,17 @@ import pkg from './package.json' with { type: 'json' }
 export default defineNuxtConfig({
   modules: ['@nuxt/ui', '@nuxt/icon/module', '@nuxt/image', '@nuxt/content'],
   css: ['~/assets/css/main.css'],
+  app: {
+    head: {
+      htmlAttrs: { lang: 'fr' },
+      titleTemplate: '%s · Backup Manager',
+      link: [
+        { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml', sizes: 'any' },
+        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }
+      ]
+    }
+  },
   // Auto-import de la couche d'accès à l'API (app/services)
   imports: { dirs: ['services'] },
   // Configuration serveur uniquement. Chaque clé est surchargée par la variable

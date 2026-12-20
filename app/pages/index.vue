@@ -2,6 +2,7 @@
 import type { TaskInput } from '#shared/schemas/task'
 
 const toast = useToast()
+useSeoMeta({ title: 'Tâches' })
 const { data: tasks, refresh } = await useAsyncData('tasks', () => backupApi.listTasks(), { default: () => [] })
 
 // Suivi des exécutions : rafraîchit la liste toutes les 5 s
@@ -26,7 +27,7 @@ async function createTask(input: TaskInput) {
 
 <template>
   <div>
-    <PageHeader title="Tâches de sauvegarde" description="Planifiez et suivez vos sauvegardes d'archives.">
+    <PageHeader icon="i-lucide-archive" title="Tâches de sauvegarde" description="Planifiez et suivez vos sauvegardes d'archives.">
       <template #actions>
         <RefreshIndicator :refreshing="refreshing" :interval-ms="intervalMs" class="mr-1" />
         <UButton icon="i-lucide-plus" label="Nouvelle tâche" @click="showForm = true" />

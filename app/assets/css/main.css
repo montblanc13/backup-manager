@@ -25,6 +25,28 @@ body {
   font-feature-settings: "cv11", "ss01";
 }
 
+/* En-tête de page : dégradé aux couleurs du thème et trame de points estompée vers la gauche */
+.page-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--ui-primary) 22%, var(--ui-border));
+  border-radius: calc(var(--ui-radius) * 3);
+  background:
+    radial-gradient(60% 160% at 100% 0%, color-mix(in oklab, var(--ui-primary) 20%, transparent), transparent 70%),
+    linear-gradient(100deg, color-mix(in oklab, var(--ui-primary) 9%, transparent), transparent 60%),
+    var(--ui-bg);
+}
+.page-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(color-mix(in oklab, var(--ui-primary) 35%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
+  mask-image: linear-gradient(to left, rgb(0 0 0 / 0.7), transparent 45%);
+}
+
 /* Focus clavier visible partout (liens, boutons natifs) */
 :where(a, button, [role="button"], summary):focus-visible {
   outline: 2px solid var(--ui-primary);
@@ -52,21 +74,6 @@ body {
   font-size: 1rem;
   line-height: 1.75;
   overflow-wrap: anywhere;
-}
-.guide-prose > h1 {
-  font-size: 1.875rem;
-  line-height: 1.2;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  color: var(--ui-text-highlighted);
-  margin-bottom: 0.5rem;
-}
-.guide-prose .guide-lead {
-  font-size: 1.125rem;
-  color: var(--ui-text-muted);
-  margin-bottom: 2rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--ui-border);
 }
 .guide-prose h2 {
   font-size: 1.375rem;
