@@ -8,7 +8,8 @@ const route = useRoute()
 
 // « Tâches » reste actif sur les pages tâche et exécution
 const mainLinks = computed(() => [
-  { label: 'Tâches', to: '/', icon: 'i-lucide-list-checks', active: !route.path.startsWith('/help') },
+  { label: 'Tâches', to: '/', icon: 'i-lucide-list-checks', active: !/^\/(help|encryption)/.test(route.path) },
+  { label: 'Chiffrement', to: '/encryption', icon: 'i-lucide-key-round', active: route.path === '/encryption' },
   { label: 'Aide', to: '/help', icon: 'i-lucide-circle-help', active: route.path === '/help' }
 ])
 

@@ -73,6 +73,7 @@ async function remove() {
     <PageHeader icon="i-lucide-folder-archive" :title="task.name" back-to="/" back-label="Toutes les tâches">
       <template #badge>
         <UBadge v-if="!task.enabled" color="neutral" variant="outline" class="gap-1"><UIcon name="i-lucide-pause" class="size-3" aria-hidden="true" />Désactivée</UBadge>
+        <UBadge v-if="task.encrypted" color="primary" variant="subtle" icon="i-lucide-lock" label="Chiffrée" />
       </template>
       <template #actions>
         <UButton icon="i-lucide-play" label="Lancer maintenant" :loading="running" @click="runNow" />

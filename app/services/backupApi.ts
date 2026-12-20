@@ -1,5 +1,6 @@
-import type { BackupExecution, BackupTaskSummary, DirectoryListing, CronSuggestion, ExecutionFile, Page } from '#shared/types/backup'
+import type { BackupExecution, BackupTaskSummary, DirectoryListing, CronSuggestion, EncryptionKey, ExecutionFile, Page } from '#shared/types/backup'
 import type { TaskInput } from '#shared/schemas/task'
+import type { EncryptionKeyInput } from '#shared/schemas/encryptionKey'
 
 /** Client HTTP de l'API de backup (couche d'accès aux données côté interface) */
 export const backupApi = {
@@ -17,5 +18,9 @@ export const backupApi = {
     $fetch<Page<ExecutionFile>>(`/api/executions/${id}/files`, { query }),
   suggestCron: (description: string) =>
     $fetch<CronSuggestion>('/api/cron/suggest', { method: 'POST', body: { description } }),
+  listEncryptionKeys: () => $fetch<EncryptionKey[]>('/api/encryption-keys'),
+  addEncryptionKey: (input: EncryptionKeyInput) =>
+    $fetch<EncryptionKey>('/api/encryption-keys', { method: 'POST', body: input }),
+  deleteEncryptionKey: (id: number) => $fetch(`/api/encryption-keys/${id}`, { method: 'DELETE' }),
   getExecution: (id: number) => $fetch<BackupExecution>(`/api/executions/${id}`)
 }

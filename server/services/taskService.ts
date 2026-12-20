@@ -3,6 +3,7 @@ import type { TaskInput } from '#shared/schemas/task'
 import { executionRepository } from '../repositories/executionRepository'
 import { taskRepository } from '../repositories/taskRepository'
 import { executeTask } from './backupService'
+import { encryptionKeyService } from './encryptionKeyService'
 import { scheduler } from './scheduler'
 
 function toSummary(task: BackupTask): BackupTaskSummary {
@@ -25,12 +26,14 @@ export const taskService = {
   },
 
   create(input: TaskInput): BackupTaskSummary {
+    if (input.encrypted) encryptionKeyService.assertAvailable()
     const task = taskRepository.create(input)
     scheduler.schedule(task, executeTask)
     return toSummary(task)
   },
 
   update(id: number, input: TaskInput): BackupTaskSummary | null {
+    if (input.encrypted) encryptionKeyService.assertAvailable()
     const task = taskRepository.update(id, input)
     if (!task) return null
     scheduler.schedule(task, executeTask)

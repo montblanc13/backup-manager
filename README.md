@@ -23,6 +23,7 @@ Planifiez et suivez des sauvegardes de dossiers depuis une interface web simple 
 
 - **Tâches de sauvegarde** : dossier source, destination, planification cron, exclusions par motifs glob, activation/désactivation, lancement manuel.
 - **Archives `.tar.gz` horodatées** (`<nom>-AAAAMMJJ-HHMMSS.tar.gz`), écrites en `.partial` puis renommées : une exécution interrompue ne laisse jamais d'archive tronquée sous le nom final.
+- **Chiffrement GPG par tâche** (`.tar.gz.gpg`) : seules vos clés publiques sont enregistrées dans l'application ; les archives se déchiffrent avec `gpg`, sur la machine qui détient la clé privée.
 - **Rétention par tâche** : garder au plus N archives et/ou un volume total maximum (M ou G). La purge s'applique après chaque sauvegarde réussie et ne touche que les archives de la tâche.
 - **Historique** des exécutions, liste (paginée et filtrable) des fichiers de chaque archive, actualisation automatique de l'accueil.
 - **Suggestion de cron par IA** (optionnelle) : décrivez une planification en français ou en anglais, l'application propose l'expression cron.

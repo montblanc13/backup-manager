@@ -20,6 +20,8 @@ Le chemin complet et la taille compressée sont affichés sur la page de l'exéc
 
 L'archive est d'abord écrite sous le nom `.partial`, puis renommée une fois terminée : un fichier `.tar.gz.partial` est le reste d'une exécution interrompue et ne doit pas être utilisé. Si une archive du même nom existe déjà, la sauvegarde échoue plutôt que de l'écraser.
 
+Si la tâche est chiffrée, le nom se termine par `.tar.gz.gpg` : voir [Chiffrer ses archives](/help/chiffrement).
+
 ## Conservation
 
 Par défaut, l'application **ne supprime aucune archive**. Pour éviter de saturer la destination, définissez une limite de **rétention** dans la tâche (nombre d'archives et/ou volume total) : voir [Limiter l'espace occupé (rétention)](/help/retention).

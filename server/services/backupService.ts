@@ -3,6 +3,7 @@ import { executionFileRepository } from '../repositories/executionFileRepository
 import { executionRepository } from '../repositories/executionRepository'
 import { taskRepository } from '../repositories/taskRepository'
 import { runBackup } from './backupRunner'
+import { encryptionKeyService } from './encryptionKeyService'
 import { applyRetention } from './retentionService'
 
 // Tâches en cours : empêche deux exécutions simultanées d'une même tâche
@@ -25,6 +26,7 @@ async function perform(taskId: number, task: NonNullable<ReturnType<typeof taskR
   try {
     const result = await runBackup(task, {
       startedAt,
+      loadRecipients: () => encryptionKeyService.loadRecipients(),
       onFiles: files => executionFileRepository.insertMany(executionId, files)
     })
     // Pas d'archive : on ne garde pas la liste de fichiers d'une exécution échouée

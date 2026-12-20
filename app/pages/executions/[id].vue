@@ -63,6 +63,10 @@ const stats = computed(() => execution.value
           <div v-if="execution.archivePath" class="sm:col-span-3">
             <dt class="text-xs font-medium uppercase tracking-wide text-muted">Archive ({{ formatBytes(execution.archiveBytes ?? 0) }} compressée)</dt>
             <dd class="mt-1 break-all rounded-md bg-elevated px-2.5 py-1.5 font-mono text-xs">{{ execution.archivePath }}</dd>
+            <dd v-if="execution.archivePath.endsWith('.gpg')" class="mt-2 flex items-center gap-2 text-sm">
+              <UIcon name="i-lucide-lock" class="size-4 shrink-0 text-muted" aria-hidden="true" />
+              <span>Archive chiffrée. <NuxtLink to="/help/chiffrement" class="text-primary underline underline-offset-3">Comment la restaurer</NuxtLink></span>
+            </dd>
           </div>
           <div v-if="execution.archivesPurged > 0" class="sm:col-span-3">
             <dt class="text-xs font-medium uppercase tracking-wide text-muted">Rétention</dt>

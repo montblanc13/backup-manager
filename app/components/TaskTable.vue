@@ -34,6 +34,7 @@ const columns: TableColumn<BackupTaskSummary>[] = [
       <NuxtLink :to="`/tasks/${row.original.id}`" class="font-medium text-highlighted hover:underline focus-visible:outline-2 focus-visible:outline-primary" @click.stop>
         {{ row.original.name }}
       </NuxtLink>
+      <UIcon v-if="row.original.encrypted" name="i-lucide-lock" class="ml-1.5 inline-block size-3.5 align-[-0.125em] text-muted" role="img" aria-label="Archives chiffrées" title="Archives chiffrées" />
       <CronExpression :expression="row.original.cron" class="mt-1.5 text-xs" />
       <!-- Sur mobile, la colonne « Prochaine exécution » est masquée : on la reprend ici -->
       <div class="mt-1 text-xs text-muted sm:hidden">

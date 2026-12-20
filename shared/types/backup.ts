@@ -15,6 +15,8 @@ export interface BackupTask {
   retentionMaxFiles: number | null
   /** Volume total maximal des archives conservées, en octets (null = illimité) */
   retentionMaxBytes: number | null
+  /** Archives chiffrées pour toutes les clés publiques enregistrées */
+  encrypted: boolean
   createdAt: string
 }
 
@@ -27,7 +29,7 @@ export interface BackupExecution {
   filesCopied: number
   filesSkipped: number
   bytesCopied: number
-  /** Chemin absolu de l'archive .tar.gz produite (null si échec avant création) */
+  /** Chemin absolu de l'archive .tar.gz (ou .tar.gz.gpg) produite (null si échec avant création) */
   archivePath: string | null
   /** Taille compressée de l'archive en octets */
   archiveBytes: number | null
@@ -38,6 +40,21 @@ export interface BackupExecution {
   bytesPurged: number
   /** Avertissement si la purge a rencontré une erreur (le backup reste réussi) */
   retentionWarning: string | null
+}
+
+/** Clé publique GPG enregistrée */
+export interface EncryptionKey {
+  id: number
+  label: string
+  /** Empreinte complète (hexadécimal, majuscules) */
+  fingerprint: string
+  /** Identité principale de la clé, ex. « Nom <adresse> » */
+  userId: string | null
+  createdAt: string
+  /** Date d'expiration (null = n'expire pas) */
+  expiresAt: string | null
+  /** Raison pour laquelle la clé ne peut plus chiffrer (null = utilisable) */
+  problem: string | null
 }
 
 /** Fichier embarqué dans l'archive d'une exécution */

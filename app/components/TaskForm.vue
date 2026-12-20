@@ -20,8 +20,12 @@ const state = reactive({
   // UInput type="number" renvoie un nombre (ou undefined si vidé) : le type doit l'accepter
   retentionFilesText: (props.task?.retentionMaxFiles?.toString() ?? '') as string | number | undefined,
   retentionVolumeText: initialVolume.value,
-  retentionUnit: initialVolume.unit as VolumeUnit
+  retentionUnit: initialVolume.unit as VolumeUnit,
+  encrypted: props.task?.encrypted ?? false
 })
+
+// Sans clé publique enregistrée, le chiffrement ne peut pas être activé
+const { data: encryptionKeys } = useEncryptionKeys()
 
 // Convertit l'état du formulaire en entrée validée par le schéma partagé
 // Quel sélecteur de dossier est ouvert (aucun, source ou destination)
@@ -148,6 +152,17 @@ function onSubmit() {
         </UFormField>
       </div>
     </fieldset>
+    <div class="space-y-1.5">
+      <USwitch
+        v-model="state.encrypted"
+        :disabled="!encryptionKeys.length && !state.encrypted"
+        label="Chiffrer les archives (GPG)"
+        description="Lisibles uniquement avec la clé privée de l'une des clés enregistrées."
+      />
+      <p v-if="!encryptionKeys.length" class="text-xs text-muted">
+        Aucune clé publique enregistrée : <NuxtLink to="/encryption" class="text-primary underline underline-offset-3">en ajouter une</NuxtLink>.
+      </p>
+    </div>
     <USwitch v-model="state.enabled" label="Tâche active" description="Une tâche désactivée n'est plus planifiée." />
     <div class="flex justify-end gap-2 border-t border-default pt-4">
       <UButton color="neutral" variant="ghost" label="Annuler" @click="emit('cancel')" />

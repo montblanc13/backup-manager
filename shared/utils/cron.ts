@@ -33,7 +33,7 @@ export function describeCron(expression: string): string | null {
 
   if (everyDay && hour === '*') {
     if (minute === '*') return 'Toutes les minutes'
-    if (isNumber(minute)) return `Toutes les heures, à la minute ${Number(minute)}`
+    if (isNumber(minute)) return `Toutes les heures${Number(minute) ? `, à la minute ${Number(minute)}` : ''}`
     // Un pas qui ne divise pas 60 donne des intervalles irréguliers : non traduit
     const step = Number(/^\*\/(\d+)$/.exec(minute)?.[1])
     return step > 1 && step < 60 && 60 % step === 0 ? `Toutes les ${step} minutes` : null

@@ -14,6 +14,20 @@ export const tasks = sqliteTable('tasks', {
   // Rétention des archives de la destination (null = illimité) ; volume en octets
   retentionMaxFiles: integer('retention_max_files'),
   retentionMaxBytes: integer('retention_max_bytes'),
+  // Archives chiffrées pour toutes les clés de `encryption_keys`
+  encrypted: integer({ mode: 'boolean' }).notNull().default(false),
+  createdAt: text('created_at').notNull()
+})
+
+/** Clés publiques GPG (jamais de clé privée) */
+export const encryptionKeys = sqliteTable('encryption_keys', {
+  id: integer().primaryKey({ autoIncrement: true }),
+  label: text().notNull(),
+  // Clé publique au format ASCII (armor)
+  armoredKey: text('armored_key').notNull(),
+  fingerprint: text().notNull().unique(),
+  // Identité principale de la clé, ex. « Nom <adresse> »
+  userId: text('user_id'),
   createdAt: text('created_at').notNull()
 })
 

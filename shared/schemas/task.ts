@@ -13,7 +13,9 @@ export const taskInputSchema = z.object({
     .max(1_000_000, 'Valeur trop grande').nullable().default(null),
   // Volume maximal en octets (converti depuis M / G par shared/utils/retention.ts)
   retentionMaxBytes: z.number({ error: 'Volume invalide' }).int('Entier requis').positive('Doit être supérieur à 0')
-    .max(Number.MAX_SAFE_INTEGER, 'Valeur trop grande').nullable().default(null)
+    .max(Number.MAX_SAFE_INTEGER, 'Valeur trop grande').nullable().default(null),
+  // Chiffrement GPG des archives (nécessite au moins une clé publique enregistrée)
+  encrypted: z.boolean().default(false)
 })
 
 export type TaskInput = z.infer<typeof taskInputSchema>

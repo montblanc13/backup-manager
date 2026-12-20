@@ -2,6 +2,17 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions `vA.B.C` (A majeur, B mineur, C patch), source de vérité : `package.json`.
 
+## v1.10.0 - 2026-12-20
+
+### Added
+
+- **Chiffrement GPG des archives** : page « Chiffrement » pour enregistrer une ou plusieurs clés publiques (en base de données), option « Chiffrer les archives » par tâche, archives `.tar.gz.gpg` lisibles avec `gpg --decrypt`. Aucune version en clair n'est écrite dans la destination ; une clé expirée ou révoquée fait échouer la sauvegarde avec un message explicite.
+- Guide d'aide « Chiffrer ses archives avec une clé GPG ».
+
+### Changed
+
+- La rétention compte ensemble les archives chiffrées et non chiffrées d'une même tâche.
+
 ## v1.9.1 - 2026-12-20
 
 ### Security

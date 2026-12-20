@@ -1,4 +1,5 @@
 import type { H3Event } from 'h3'
+import { EncryptionKeyError } from '../services/encryptionKeyService'
 import { TaskAlreadyRunningError, TaskNotFoundError } from '../services/backupService'
 
 /** Lit et valide l'identifiant numérique présent dans l'URL */
@@ -14,5 +15,6 @@ export function getIdParam(event: H3Event): number {
 export function toHttpError(error: unknown): never {
   if (error instanceof TaskNotFoundError) throw createError({ statusCode: 404, statusMessage: error.message })
   if (error instanceof TaskAlreadyRunningError) throw createError({ statusCode: 409, statusMessage: error.message })
+  if (error instanceof EncryptionKeyError) throw createError({ statusCode: error.statusCode, statusMessage: error.message })
   throw error
 }

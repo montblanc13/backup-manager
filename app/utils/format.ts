@@ -37,6 +37,11 @@ export function formatRetention(task: Pick<BackupTask, 'retentionMaxFiles' | 're
   return labels
 }
 
+/** Empreinte GPG par groupes de 4 caractères, comme l'affiche `gpg --fingerprint` */
+export function formatFingerprint(fingerprint: string): string {
+  return fingerprint.match(/.{1,4}/g)?.join(' ') ?? fingerprint
+}
+
 export const statusLabels: Record<ExecutionStatus, string> = {
   running: 'En cours',
   success: 'Réussie',

@@ -25,13 +25,13 @@ export interface RetentionOutcome {
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 /**
- * Motif strict des archives d'une tâche : <slug>-AAAAMMJJ-HHMMSS.tar.gz.
+ * Motif strict des archives d'une tâche : <slug>-AAAAMMJJ-HHMMSS.tar.gz, chiffrées (.gpg) ou non.
  * Le tiret + 8 chiffres + tiret + 6 chiffres + extension évitent toute confusion
  * entre deux tâches dont les slugs se préfixent (« docs » / « docs-perso »).
  * Les fichiers .partial ne correspondent pas.
  */
 export function archivePattern(taskName: string): RegExp {
-  return new RegExp(`^${escapeRegExp(taskSlug(taskName))}-(\\d{8}-\\d{6})\\.tar\\.gz$`)
+  return new RegExp(`^${escapeRegExp(taskSlug(taskName))}-(\\d{8}-\\d{6})\\.tar\\.gz(?:\\.gpg)?$`)
 }
 
 /**

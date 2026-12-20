@@ -1,4 +1,4 @@
-import { eq } from 'drizzle-orm'
+import { count, eq } from 'drizzle-orm'
 import type { BackupTask } from '#shared/types/backup'
 import type { TaskInput } from '#shared/schemas/task'
 import { getDb } from '../database/connection'
@@ -18,6 +18,7 @@ function toTask(row: TaskRow): BackupTask {
     enabled: row.enabled,
     retentionMaxFiles: row.retentionMaxFiles,
     retentionMaxBytes: row.retentionMaxBytes,
+    encrypted: row.encrypted,
     createdAt: row.createdAt
   }
 }
@@ -31,6 +32,10 @@ export const taskRepository = {
   findById(id: number): BackupTask | null {
     const row = getDb().select().from(tasks).where(eq(tasks.id, id)).get()
     return row ? toTask(row) : null
+  },
+
+  countEncrypted(): number {
+    return getDb().select({ value: count() }).from(tasks).where(eq(tasks.encrypted, true)).get()?.value ?? 0
   },
 
   create(input: TaskInput): BackupTask {

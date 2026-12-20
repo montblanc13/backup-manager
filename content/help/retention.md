@@ -21,7 +21,7 @@ Les unités sont binaires : 1 M = 1024 × 1024 octets, 1 G = 1024 × 1024 × 102
 
 La purge a lieu à la fin de chaque sauvegarde **réussie**, de la plus ancienne à la plus récente (d'après la date du nom de l'archive).
 
-- Seules les archives de **cette tâche** (`<nom>-AAAAMMJJ-HHMMSS.tar.gz`) sont concernées ; les autres fichiers du dossier, les fichiers `.partial` et les archives d'autres tâches ne sont jamais touchés.
+- Seules les archives de **cette tâche** (`<nom>-AAAAMMJJ-HHMMSS.tar.gz`, ou `.tar.gz.gpg` si elles sont chiffrées) sont concernées ; les autres fichiers du dossier, les fichiers `.partial` et les archives d'autres tâches ne sont jamais touchés.
 - L'archive qui vient d'être créée est **toujours conservée**, même si elle dépasse à elle seule la limite de volume.
 - Deux tâches dont le nom donne le même nom simplifié et qui partagent une destination se purgeraient mutuellement : donnez-leur des noms distincts.
 
