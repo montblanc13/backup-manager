@@ -40,7 +40,7 @@ La version `vA.B.C` de `package.json` est incrémentée à chaque itération (A 
 
 ## Dépendances et audit
 
-`package.json` contient des `overrides` (`zod`, `minimatch` dans `@nuxt/content`, `minimatch` dans `readdir-glob`) pour corriger des CVE transitives sans mise à jour amont disponible. Après une montée de version de `@nuxt/content`, vérifier si ces overrides sont encore nécessaires (`npm audit`), les retirer sinon, et contrôler `npm run build` + les pages `/help`. La CI (`.github/workflows/security.yml`) bloque à partir de « moderate ».
+`package.json` contient des `overrides` (`zod`, `minimatch` dans `@nuxt/content`, `minimatch` dans `readdir-glob`, `tar` dans `@mapbox/node-pre-gyp`) pour corriger des CVE transitives sans mise à jour amont disponible. Après une montée de version de `@nuxt/content`, vérifier si ces overrides sont encore nécessaires (`npm audit`), les retirer sinon, et contrôler `npm run build` + les pages `/help`. La CI (`.github/workflows/security.yml`) bloque à partir de « moderate ».
 
 ## Configuration
 
@@ -54,7 +54,7 @@ Toute la config passe par `runtimeConfig` (`nuxt.config.ts`), surchargée par de
 - **Nuxt Img** (`@nuxt/image`) — images
 - **Nuxt Content** (`@nuxt/content`) — guides d'aide en markdown (`content/`), base SQLite interne via `node:sqlite`
 - **SQLite** — base embarquée via le module natif `node:sqlite` de Node (aucune dépendance native)
-- **Drizzle ORM** (`drizzle-orm@beta`, driver `drizzle-orm/node-sqlite`, synchrone) + `drizzle-kit@beta` pour les migrations
+- **Drizzle ORM** (`drizzle-orm` 1.0 RC, driver `drizzle-orm/node-sqlite`, synchrone) + `drizzle-kit`, toujours à la même version exacte (un `^` sur une RC installe des versions intermédiaires), pour les migrations
 
 Pour toute question d'API sur ces modules, consulter la documentation à jour (versions récentes) plutôt que de se fier à la mémoire.
 

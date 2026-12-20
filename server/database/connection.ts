@@ -2,7 +2,6 @@ import { DatabaseSync } from 'node:sqlite'
 import { resolve } from 'node:path'
 import { drizzle } from 'drizzle-orm/node-sqlite'
 import { migrate } from 'drizzle-orm/node-sqlite/migrator'
-import * as schema from './schema'
 
 function createDb() {
   const config = useRuntimeConfig()
@@ -10,7 +9,7 @@ function createDb() {
   const client = new DatabaseSync(ensureAppPaths().dbFile)
   client.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;')
 
-  const db = drizzle({ client, schema })
+  const db = drizzle({ client })
   // Applique les migrations Drizzle en attente
   migrate(db, { migrationsFolder: resolve(config.migrationsFolder) })
   return db

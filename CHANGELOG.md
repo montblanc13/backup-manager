@@ -2,6 +2,16 @@
 
 Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/). Versions `vA.B.C` (A majeur, B mineur, C patch), source de vérité : `package.json`.
 
+## v1.9.1 - 2026-12-20
+
+### Security
+
+- Mise à jour des dépendances vulnérables : `tar` 8 (création des archives, format inchangé), `cross-spawn`, `ws`, `terser`, `node-forge`, `minimatch`. Override de `tar` pour `@mapbox/node-pre-gyp` (dépendance transitive de Nuxt).
+
+### Changed
+
+- Mises à jour : Nuxt 4.7, Nuxt UI 4.13, Nuxt Content 3.17, SDK Anthropic, croner, vue-tsc, `@types/node` 26, et Drizzle (ORM et kit) `1.0.0-rc.6`, en version exacte. Actions GitHub : `setup-node`, `dependency-review-action`, `codeql-action`.
+
 ## v1.9.0 - 2026-12-20
 
 ### Added
